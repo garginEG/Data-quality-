@@ -94,7 +94,7 @@ conn_string = "host=localhost port=5432 dbname=learning_db user=postgres passwor
 with psycopg.connect(conn_string) as conn:
     with conn.cursor() as cur:
         cur.execute("""
-                CREATE TABLE IF NOT EXISTS clean_users (" 
+                CREATE TABLE IF NOT EXISTS clean_users ( 
                 db_id SERIAL PRIMARY KEY,  
                 user_id INTEGER, 
                 email VARCHAR(100),  
@@ -111,3 +111,14 @@ with psycopg.connect(conn_string) as conn:
             """)
 
         print('Таблицы успешно созданы!')
+
+        for user in result['valid']:
+            cur.execute("INSERT INTO clean_users (user_id, email, age) VALUES (%s, %s, %s);",
+                        (user['id'], user['email'], user['age']))
+
+        
+        for item in result['invalid']:
+            cur.execute("INSERT INTO rejected_users (raw_user, error_reason) VALUES (%s, %s);",
+                        (str(item['user']), str(item['error']))) 
+
+        print("Данные успешно загружены в базу!")
