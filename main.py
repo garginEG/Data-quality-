@@ -1,3 +1,8 @@
+import psycopg
+
+
+
+
 users = [
     {"id": 1, "email": "user1@mail.ru", "age": 25},
     {"id": 2, "email": "user2mail.ru", "age": 30},         # Нет @
@@ -82,3 +87,27 @@ print(f"Невалидных: {len(result['invalid'])}")
 print("Причины:")
 for reason, cnt in error_counts.items():
     print(f"  - {reason}: {cnt}")
+
+
+conn_string = "host=localhost port=5432 dbname=learning_db user=postgres password=PyPostSq1"
+
+with psycopg.connect(conn_string) as conn:
+    with conn.cursor() as cur:
+        cur.execute("""
+                CREATE TABLE IF NOT EXISTS clean_users (" 
+                db_id SERIAL PRIMARY KEY,  
+                user_id INTEGER, 
+                email VARCHAR(100),  
+                age INTEGER 
+                );
+            """)
+
+        cur.execute("""
+                CREATE TABLE IF NOT EXISTS rejected_users( 
+                db_id SERIAL PRIMARY KEY, 
+                raw_user TEXT,
+                error_reason VARCHAR(100)
+                );
+            """)
+
+        print('Таблицы успешно созданы!')
