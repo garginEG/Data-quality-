@@ -5,12 +5,12 @@ import psycopg
 
 users = [
     {"id": 1, "email": "user1@mail.ru", "age": 25},
-    {"id": 2, "email": "user2mail.ru", "age": 30},         # Нет @
-    {"id": 3, "email": "user3@mail.ru", "age": "twenty"},  # Возраст строка
-    {"id": 4, "email": "user4@mail.ru"},                   # Нет возраста
-    {"id": 5, "email": "", "age": 17},                     # Пустой email, возраст < 18
+    {"id": 2, "email": "user2mail.ru", "age": 30},         
+    {"id": 3, "email": "user3@mail.ru", "age": "twenty"},  
+    {"id": 4, "email": "user4@mail.ru"},                   
+    {"id": 5, "email": "", "age": 17},                     
     {"id": 6, "email": "user6@mail.ru", "age": 40},
-    {"id": 6, "email": "user6_duplicate@mail.ru", "age": 22}, # Дубль ID!
+    {"id": 6, "email": "user6_duplicate@mail.ru", "age": 22}, 
     {"id": 7, "email": "user7@yandex.ru", "age": 19}
 ]
 
@@ -24,9 +24,6 @@ def validate_user(user, seen_ids):
         return "Email пустой"
     if "@" not in email: # Если нет собачки
         return "Email без @"
-    # мой первый вариант проверки(возможно не правильный, из за того что будет проверятся полностью, а не только конец)
-    # if '.com' not in email or '.ru' not in email:
-    #     return 'Недопутимый домен'
     if not email.endswith(('.ru' , '.com')):
         return 'Недопустимый домен'
         
@@ -36,7 +33,7 @@ def validate_user(user, seen_ids):
         return 'Возраст записан не числом'
     if age < 18:
         return 'Пользователь моложе 18 лет'
-    # ... здесь ты пишешь проверку по аналогии: это int? он больше или равен 18?
+    
     
     # 3. Проверка ID
     user_id = user.get('id')
@@ -48,7 +45,6 @@ def validate_user(user, seen_ids):
         return "Дубликат ID"
     seen_ids.add(user_id)
 
-    # Если дошли сюда, значит все проверки пройдены
     return None 
 
 
@@ -77,7 +73,7 @@ for item in result["invalid"]:
         error_counts[reason] += 1
     else:
         error_counts[reason] = 1
-    # ... паттерн счётчика dict (if in / += 1 / else = 1)
+    
 
 # 2. Печатаем отчёт
 print("=== Отчёт ===")
@@ -114,7 +110,7 @@ with psycopg.connect(conn_string) as conn:
 
         for user in result['valid']:
             cur.execute("INSERT INTO clean_users (user_id, email, age) VALUES (%s, %s, %s);",
-                        (user['id'], user['email'], user['age']))
+                        (user['id'], user['email'], user['age'])) 
 
         
         for item in result['invalid']:
