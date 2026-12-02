@@ -94,7 +94,8 @@ with psycopg.connect(conn_string) as conn:
                 db_id SERIAL PRIMARY KEY,  
                 user_id INTEGER, 
                 email VARCHAR(100),  
-                age INTEGER 
+                age INTEGER
+                created_at TIMESTAMP DEFLAUT CURRENT_TIMESTAMP
                 );
             """)
 
@@ -103,6 +104,7 @@ with psycopg.connect(conn_string) as conn:
                 db_id SERIAL PRIMARY KEY, 
                 raw_user TEXT,
                 error_reason VARCHAR(100)
+                created_at TIMESTAMP DEFLAUT CURRENT_TIMESTAMP
                 );
             """)
 
