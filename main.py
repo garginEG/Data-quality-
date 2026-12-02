@@ -94,8 +94,8 @@ with psycopg.connect(conn_string) as conn:
                 db_id SERIAL PRIMARY KEY,  
                 user_id INTEGER, 
                 email VARCHAR(100),  
-                age INTEGER
-                created_at TIMESTAMP DEFLAUT CURRENT_TIMESTAMP
+                age INTEGER,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
             """)
 
@@ -103,8 +103,8 @@ with psycopg.connect(conn_string) as conn:
                 CREATE TABLE IF NOT EXISTS rejected_users( 
                 db_id SERIAL PRIMARY KEY, 
                 raw_user TEXT,
-                error_reason VARCHAR(100)
-                created_at TIMESTAMP DEFLAUT CURRENT_TIMESTAMP
+                error_reason VARCHAR(100),
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
             """)
 
@@ -112,13 +112,23 @@ with psycopg.connect(conn_string) as conn:
 
         cur.execute("TRUNCATE clean_users , rejected_users RESTART IDENTITY;")
 
+
+        valid_data = []
         for user in result['valid']:
-            cur.execute("INSERT INTO clean_users (user_id, email, age) VALUES (%s, %s, %s);",
-                        (user['id'], user['email'], user['age'])) 
+            valid_data.append((user['id'], user['email'], user['age'])) 
 
+        cur.executemany(
+            "INSERT INTO clean_users (user_id, email, age) VALUES (%s, %s, %s);", 
+            valid_data
+        )
+
+        invalid_data = []
+        for item in result["invalid"]:
+            invalid_data.append((str(item['user']), str(item['error'])))
+
+        cur.executemany(
+            'INSERT INTO rejected_users (raw_user ,  error_reason) VALUES (%s, %s)',
+            invalid_data
+        )
         
-        for item in result['invalid']:
-            cur.execute("INSERT INTO rejected_users (raw_user, error_reason) VALUES (%s, %s);",
-                        (str(item['user']), str(item['error']))) 
-
         print("Данные успешно загружены в базу!")
