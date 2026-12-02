@@ -108,7 +108,7 @@ with psycopg.connect(conn_string) as conn:
 
         print('Таблицы успешно созданы!')
 
-        cur.execute("TRUNCATE clean_users , rejected_users")
+        cur.execute("TRUNCATE clean_users , rejected_users RESTART IDENTITY;")
 
         for user in result['valid']:
             cur.execute("INSERT INTO clean_users (user_id, email, age) VALUES (%s, %s, %s);",
