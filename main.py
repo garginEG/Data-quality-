@@ -14,6 +14,13 @@ users = [
     {"id": 7, "email": "user7@yandex.ru", "age": 19}
 ]
 
+orders_data = [
+    (1, 'Ноутбук', 1500)
+    (1, 'Мышь', 50)
+    (6, 'Монитор', 300)
+    (99, 'Стол', 200)
+]
+
 
 def validate_user(user, seen_ids):
     # 1. Проверка Email
