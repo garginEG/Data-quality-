@@ -127,7 +127,7 @@ with psycopg.connect(conn_string) as conn:
 
         print('Таблицы успешно созданы!')
 
-        cur.execute("TRUNCATE clean_users , rejected_users RESTART IDENTITY;")
+        cur.execute("TRUNCATE clean_users , rejected_users, orders RESTART IDENTITY;")
 
 
         valid_data = []
@@ -155,14 +155,35 @@ with psycopg.connect(conn_string) as conn:
             orders_data
         )
 
-        cur.executemany("""
+        cur.execute("""
             SELECT clean_users.email, orders.product_name, orders.price
             FROM clean_users
-            JOIN orders ON clean_users.user_id = orders.user_id    
+            JOIN orders ON clean_users.user_id = orders.user_id;    
         """)
 
-        cur.executemany("""
+        print('РЕЗУЛЬТАТ JOIN')
+        result_join = cur.fetchall()
+        for row in result_join:
+            print(row)
+
+        cur.execute("""
             SELECT clean_users.email, orders.product_name, orders.price
             FROM clean_users
-            LEFT JOIN orders ON clean_users.user_id = orders.user_id    
+            LEFT JOIN orders ON clean_users.user_id = orders.user_id;  
         """)
+
+        print('РЕЗУЛЬТАТ LEFT JOIN')
+        result_left_join = cur.fetchall()
+        for rows in result_left_join:
+            print(rows)
+
+        cur.execute("""
+            SELECT clean_users.email, orders.product_name, orders.price
+            FROM clean_users
+            RIGHT JOIN orders ON clean_users.user_id = orders.user_id;  
+        """)
+        
+        print('РЕЗУЛЬТАТ RIGHT JOIN')
+        result_right_join = cur.fetchall()
+        for rowsR in result_right_join:
+            print(rowsR)
