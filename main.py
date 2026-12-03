@@ -154,3 +154,15 @@ with psycopg.connect(conn_string) as conn:
             'INSERT INTO orders (user_id, product_name, price) VALUES (%s, %s, %s);',
             orders_data
         )
+
+        cur.executemany("""
+            SELECT clean_users.email, orders.product_name, orders.price
+            FROM clean_users
+            JOIN orders ON clean_users.user_id = orders.user_id    
+        """)
+
+        cur.executemany("""
+            SELECT clean_users.email, orders.product_name, orders.price
+            FROM clean_users
+            LEFT JOIN orders ON clean_users.user_id = orders.user_id    
+        """)
