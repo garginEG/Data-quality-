@@ -96,6 +96,16 @@ conn_string = "host=localhost port=5432 dbname=learning_db user=postgres passwor
 
 with psycopg.connect(conn_string) as conn:
     with conn.cursor() as cur:
+
+        cur.execut("""
+            CREATE TABLE IF NOT EXISTS orders (
+            order_id SERIAL PRIMARY KEY,
+            user_id INTEGER,
+            product_name VARCHAR(100),
+            price INTEGER
+            );
+        """)
+        
         cur.execute("""
                 CREATE TABLE IF NOT EXISTS clean_users ( 
                 db_id SERIAL PRIMARY KEY,  
@@ -139,3 +149,7 @@ with psycopg.connect(conn_string) as conn:
         )
         
         print("Данные успешно загружены в базу!")
+
+        cur.executemany(
+            'INSERT INTO orders ()'
+        )
