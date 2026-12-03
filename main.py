@@ -15,9 +15,9 @@ users = [
 ]
 
 orders_data = [
-    (1, 'Ноутбук', 1500)
-    (1, 'Мышь', 50)
-    (6, 'Монитор', 300)
+    (1, 'Ноутбук', 1500),
+    (1, 'Мышь', 50),
+    (6, 'Монитор', 300),
     (99, 'Стол', 200)
 ]
 
@@ -97,7 +97,7 @@ conn_string = "host=localhost port=5432 dbname=learning_db user=postgres passwor
 with psycopg.connect(conn_string) as conn:
     with conn.cursor() as cur:
 
-        cur.execut("""
+        cur.execute("""
             CREATE TABLE IF NOT EXISTS orders (
             order_id SERIAL PRIMARY KEY,
             user_id INTEGER,
@@ -105,7 +105,7 @@ with psycopg.connect(conn_string) as conn:
             price INTEGER
             );
         """)
-        
+
         cur.execute("""
                 CREATE TABLE IF NOT EXISTS clean_users ( 
                 db_id SERIAL PRIMARY KEY,  
@@ -151,5 +151,6 @@ with psycopg.connect(conn_string) as conn:
         print("Данные успешно загружены в базу!")
 
         cur.executemany(
-            'INSERT INTO orders ()'
+            'INSERT INTO orders (user_id, product_name, price) VALUES (%s, %s, %s);',
+            orders_data
         )
