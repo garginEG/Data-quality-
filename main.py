@@ -187,3 +187,13 @@ with psycopg.connect(conn_string) as conn:
         result_right_join = cur.fetchall()
         for rowsR in result_right_join:
             print(rowsR)
+
+        cur.execute('''
+            SELECT user_id, COUNT(order_id), SUM(price)
+            FROM orders
+            GROUP BY user_id
+        ''')
+        print('Суммы заказов пользователей')
+        result_order_users = cur.fetchall()
+        for row_order in result_order_users:
+            print(row_order)
