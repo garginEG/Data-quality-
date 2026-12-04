@@ -192,6 +192,7 @@ with psycopg.connect(conn_string) as conn:
             SELECT user_id, COUNT(order_id), SUM(price)
             FROM orders
             GROUP BY user_id
+            HAVING COUNT(order_id) > 1
         ''')
         print('Суммы заказов пользователей')
         result_order_users = cur.fetchall()
