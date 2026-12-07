@@ -88,10 +88,18 @@ def load_to_database(valid_data, invalid_data, orders_data):
                 print(rowsR)
 
             cur.execute('''
-                
+                SELECT
+                    user_id,
+                    product_name,
+                    price,
+                    SUM(price) OVER (PARTITION BY user_id) as total_user_spend
+                FROM orders
             ''')
-            
 
+            print("\n--- Оконная функция (сумма по каждому заказу) ---")
+            result_window = cur.fetchall()
+            for rows in result_window:
+                print(rows)
 
             cur.execute('''
             WITH time_user AS (
