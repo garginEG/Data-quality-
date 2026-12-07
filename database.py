@@ -97,3 +97,21 @@ def load_to_database(valid_data, invalid_data, orders_data):
             result_order_users = cur.fetchall()
             for row_order in result_order_users:
                 print(row_order)
+
+
+            cur.execute('''
+            WITH time_user AS (
+            SELECT user_id
+            FROM orders
+            WHERE product_name = 'Ноутбук'
+            )
+
+            SELECT email
+            FROM clean_users
+            WHERE user_id IN (SELECT user_id FROM time_user)
+            ''')
+
+            result_laptop = cur.fetchall()
+            print('Кто покупал ноутбук:')
+            for row in result_laptop:
+                print(row)

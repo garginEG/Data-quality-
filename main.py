@@ -33,3 +33,4 @@ for item in result['invalid']:
 load_to_database(valid_data, invalid_data, orders_data)
 
 print("Готово!")
+
