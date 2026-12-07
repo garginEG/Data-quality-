@@ -88,15 +88,9 @@ def load_to_database(valid_data, invalid_data, orders_data):
                 print(rowsR)
 
             cur.execute('''
-                SELECT user_id, COUNT(order_id), SUM(price)
-                FROM orders
-                GROUP BY user_id
-                HAVING COUNT(order_id) > 1
+                
             ''')
-            print('Суммы заказов пользователей')
-            result_order_users = cur.fetchall()
-            for row_order in result_order_users:
-                print(row_order)
+            
 
 
             cur.execute('''
