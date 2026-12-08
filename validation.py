@@ -21,10 +21,8 @@ orders_data = [
 def validate_user(user, seen_ids):
     # 1. Проверка Email
     email = user.get('email') # Берем email
-    if not isinstance(email, str): # Если это не строка
-        return "Email не строка"
-    if not email: # Если строка пустая
-        return "Email пустой"
+    if not isinstance(email, str) or not email.strip(): # Если это не строка или он пустой
+        return "Email отсутствует или пуст"
     if "@" not in email: # Если нет собачки
         return "Email без @"
     if not email.endswith(('.ru' , '.com')):
@@ -32,7 +30,7 @@ def validate_user(user, seen_ids):
         
     # 2. Проверка Возраста
     age = user.get('age')
-    if not isinstance(age, int):
+    if not isinstance(age, bool) or not isinstance(age, int):
         return 'Возраст записан не числом'
     if age < 18:
         return 'Пользователь моложе 18 лет'
