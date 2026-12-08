@@ -1,5 +1,3 @@
-import psycopg
-
 users = [
     {"id": 1, "email": "user1@mail.ru", "age": 25},
     {"id": 2, "email": "user2mail.ru", "age": 30},         
