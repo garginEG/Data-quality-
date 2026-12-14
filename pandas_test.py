@@ -20,3 +20,9 @@ d = df.dtypes
 email = df['email']
 email_age = df[['email', 'age']]
 
+print(a)
+print(b)
+print(c)
+print(d)
+print(email)
+print(email_age)
