@@ -13,3 +13,10 @@ users = [
 
 df = pd.DataFrame(users)
 
+a = df[['id', 'email', 'age']]
+b = df.shape
+c = df.columns
+d = df.dtypes
+email = df['email']
+email_age = df[['email', 'age']]
+
