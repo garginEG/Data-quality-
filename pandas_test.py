@@ -13,7 +13,7 @@ users = [
 
 df = pd.DataFrame(users)
 
-a = df[['id', 'email', 'age']]
+a = df.head(5)
 b = df.shape
 c = df.columns
 d = df.dtypes
