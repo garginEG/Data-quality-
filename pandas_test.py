@@ -26,3 +26,13 @@ print(c)
 print(d)
 print(email)
 print(email_age)
+
+chek_df_id = df[df['id'] > 3]
+chek_df_email = df[df['email'].str.contains('@')]
+chek_df_age = df[df['age'].isna()]
+chek_df_all = df[(df['id'] > 3) & (df['email'].str.contains('@'))]
+
+print(chek_df_id)
+print(chek_df_email)
+print(chek_df_age)
+print(chek_df_all)
