@@ -36,3 +36,11 @@ print(chek_df_id)
 print(chek_df_email)
 print(chek_df_age)
 print(chek_df_all)
+
+group_id = df.groupby('id').size()
+group_age_id = df.groupby('id')['age'].count()
+check_id = group_id[group_id > 1]
+
+print(group_id)
+print(group_age_id)
+print(check_id)
