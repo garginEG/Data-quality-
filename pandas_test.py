@@ -44,3 +44,24 @@ check_id = group_id[group_id > 1]
 print(group_id)
 print(group_age_id)
 print(check_id)
+
+df["age"] = pd.to_numeric(df['age'], errors='coerce')
+group_check = df.groupby('id')['age'].agg(['count', 'mean'])
+print(group_check)
+
+
+
+df_orders = pd.DataFrame([
+    {"user_id": 1 ,"product": 'Ноутбук' ,"price": 1500},
+    {"user_id": 1, "product": 'Мышь', "price": 50},
+    {"user_id": 6, "product": 'Монитор', "price": 300},
+    {"user_id": 99, "product": 'Стол', "price": 200}
+                          ])
+
+first_column = df.merge(df_orders, left_on='id', right_on='user_id')
+left_column = df.merge(df_orders, left_on='id', right_on='user_id', how='left')
+right_column = df.merge(df_orders, left_on='id', right_on='user_id', how='right')
+
+print(first_column)
+print(left_column)
+print(right_column)
