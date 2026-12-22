@@ -1,7 +1,9 @@
-
+import logging
 from validation import users, orders_data, run_pipeline
 from database import load_to_database
 
+logging.basicConfig(level=logging.INFO, format='%(levelname)s | %(asctime)s | %(lineno)s | %(name)s | %(message)s')
+logger = logging.getLogger(__name__)
 
 result = run_pipeline(users)
 error_counts = {}
@@ -13,13 +15,13 @@ for item in result["invalid"]:
         error_counts[reason] = 1
     
 
-print("=== Отчёт ===")
-print(f"Всего: {len(users)}")
-print(f"Валидных: {len(result['valid'])}")
-print(f"Невалидных: {len(result['invalid'])}")
-print("Причины:")
+logger.info("=== Отчёт ===")  
+logger.info(f"Всего: {len(users)}")
+logger.info(f"Валидных: {len(result['valid'])}")
+logger.info(f"Невалидных: {len(result['invalid'])}")
+logger.info("Причины:")
 for reason, cnt in error_counts.items():
-    print(f"  - {reason}: {cnt}")
+    logger.info(f"  - {reason}: {cnt}")
 
 
 valid_data = []
@@ -32,5 +34,5 @@ for item in result['invalid']:
 
 load_to_database(valid_data, invalid_data, orders_data)
 
-print("Готово!")
+logger.info("Готово!")
 

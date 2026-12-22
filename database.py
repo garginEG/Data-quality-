@@ -1,5 +1,9 @@
 import psycopg
+import logging
 from config import conn_string 
+
+
+logger = logging.getLogger(__name__)
 
 def load_to_database(valid_data, invalid_data, orders_data):
     with psycopg.connect(conn_string) as conn:
@@ -60,10 +64,10 @@ def load_to_database(valid_data, invalid_data, orders_data):
                 JOIN orders ON clean_users.user_id = orders.user_id;    
             """)
 
-            print('РЕЗУЛЬТАТ JOIN')
+            logger.info('РЕЗУЛЬТАТ JOIN')
             result_join = cur.fetchall()
             for row in result_join:
-                print(row)
+                logger.info(row)
 
             cur.execute("""
                 SELECT clean_users.email, orders.product_name, orders.price
@@ -71,10 +75,10 @@ def load_to_database(valid_data, invalid_data, orders_data):
                 LEFT JOIN orders ON clean_users.user_id = orders.user_id;  
             """)
 
-            print('РЕЗУЛЬТАТ LEFT JOIN')
+            logger.info('РЕЗУЛЬТАТ LEFT JOIN')
             result_left_join = cur.fetchall()
             for rows in result_left_join:
-                print(rows)
+                logger.info(rows)
 
             cur.execute("""
                 SELECT clean_users.email, orders.product_name, orders.price
@@ -82,10 +86,10 @@ def load_to_database(valid_data, invalid_data, orders_data):
                 RIGHT JOIN orders ON clean_users.user_id = orders.user_id;  
             """)
             
-            print('РЕЗУЛЬТАТ RIGHT JOIN')
+            logger.info('РЕЗУЛЬТАТ RIGHT JOIN')
             result_right_join = cur.fetchall()
             for rowsR in result_right_join:
-                print(rowsR)
+                logger.info(rowsR)
 
             cur.execute('''
                 SELECT
@@ -96,10 +100,10 @@ def load_to_database(valid_data, invalid_data, orders_data):
                 FROM orders
             ''')
 
-            print("\n--- Оконная функция (сумма по каждому заказу) ---")
+            logger.info("\n--- Оконная функция (сумма по каждому заказу) ---")
             result_window = cur.fetchall()
             for rows in result_window:
-                print(rows)
+                logger.info(rows)
 
             cur.execute('''
             WITH time_user AS (
@@ -114,6 +118,6 @@ def load_to_database(valid_data, invalid_data, orders_data):
             ''')
 
             result_laptop = cur.fetchall()
-            print('Кто покупал ноутбук:')
+            logger.info('Кто покупал ноутбук:')
             for row in result_laptop:
-                print(row)
+                logger.info(row)

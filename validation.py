@@ -1,3 +1,7 @@
+import logging
+
+logger = logging.getLogger(__name__)
+
 users = [
     {"id": 1, "email": "user1@mail.ru", "age": 25},
     {"id": 2, "email": "user2mail.ru", "age": 30},         
@@ -28,7 +32,7 @@ def validate_user(user, seen_ids):
         
     # 2. Проверка Возраста
     age = user.get('age')
-    if not isinstance(age, bool) or not isinstance(age, int):
+    if  isinstance(age, bool) or not isinstance(age, int):
         return 'Возраст записан не числом'
     if age < 18:
         return 'Пользователь моложе 18 лет'
@@ -57,8 +61,8 @@ def run_pipeline(users):
             valid_user.append(user)
         else:
             invalid_user.append({'user': user, 'error': error})
+            logger.warning(f"Запись отклонена: {error}")
 
     return {'valid': valid_user, 'invalid': invalid_user}
 
-result = run_pipeline(users)
-print(result)
+
