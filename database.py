@@ -37,7 +37,7 @@ def load_to_database(valid_data, invalid_data, orders_data):
                     );
                 """)
 
-            print('Таблицы успешно созданы!')
+            logger.info('Таблицы успешно созданы!')
 
             cur.execute("TRUNCATE clean_users , rejected_users, orders RESTART IDENTITY;")
 
@@ -51,7 +51,7 @@ def load_to_database(valid_data, invalid_data, orders_data):
                 invalid_data
             )
             
-            print("Данные успешно загружены в базу!")
+            logger.info("Данные успешно загружены в базу!")
 
             cur.executemany(
                 'INSERT INTO orders (user_id, product_name, price) VALUES (%s, %s, %s);',
