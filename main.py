@@ -1,6 +1,7 @@
 import logging
-from validation import users, orders_data, run_pipeline
+
 from database import load_to_database
+from validation import orders_data, run_pipeline, users
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s | %(asctime)s | %(lineno)s | %(name)s | %(message)s')
 logger = logging.getLogger(__name__)

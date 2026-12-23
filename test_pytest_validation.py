@@ -1,6 +1,6 @@
 import pytest
-from validation import validate_user, users , orders_data
 
+from validation import validate_user
 
 
 def test_duplicate_id_returns_errors():
