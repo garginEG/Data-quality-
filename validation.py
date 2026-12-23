@@ -1,5 +1,8 @@
 import logging
 
+
+
+
 logger = logging.getLogger(__name__)
 
 users = [
@@ -32,7 +35,7 @@ def validate_user(user, seen_ids):
         
     # 2. Проверка Возраста
     age = user.get('age')
-    if  isinstance(age, bool) or not isinstance(age, int):
+    if isinstance(age, bool) or not isinstance(age, int):
         return 'Возраст записан не числом'
     if age < 18:
         return 'Пользователь моложе 18 лет'
