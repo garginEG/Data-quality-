@@ -6,7 +6,7 @@ from config import conn_string
 
 logger = logging.getLogger(__name__)
 
-def load_to_database(valid_data, invalid_data, orders_data):
+def load_to_database(valid_data: list[tuple], invalid_data: list[tuple], orders_data: list[tuple]) -> str | None:
     with psycopg.connect(conn_string) as conn, conn.cursor() as cur:
 
         cur.execute("""

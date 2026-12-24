@@ -20,7 +20,7 @@ orders_data = [
     (99, 'Стол', 200)
 ]
 
-def validate_user(user, seen_ids):
+def validate_user(user: dict, seen_ids: set):
     # 1. Проверка Email
     email = user.get('email') # Берем email
     if not isinstance(email, str) or not email.strip(): # Если это не строка или он пустой
@@ -51,7 +51,7 @@ def validate_user(user, seen_ids):
     return None 
 
 
-def run_pipeline(users):
+def run_pipeline(users: list[dict]) -> dict:
     seen_ids = set()
     valid_user = []
     invalid_user = []
